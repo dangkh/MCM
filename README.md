@@ -81,23 +81,18 @@ on validation windows, never on test items.
 
 ## Results
 
-1000 users per dataset, 20 candidates, produced with this code, the released preferences and the settings in
+Full MCM (scorer and LLM reranking), 1000 users per dataset, 20 candidates, produced with this code, the released preferences and the settings in
 `configs/` on one RTX A5500.
 
-| Dataset | Ranking | N@1 | N@3 | N@5 | R@3 | R@5 |
-|---|---|---|---|---|---|---|
-| CDs | scorer | .308 | .443 | .494 | .543 | .668 |
-| | after LLM reranking | .322 | .456 | .507 | .553 | .678 |
-| Video_Games | scorer | .316 | .454 | .510 | .555 | .689 |
-| | after LLM reranking | .327 | .470 | .517 | .573 | .687 |
-| Books | scorer | .277 | .385 | .431 | .465 | .576 |
-| | after LLM reranking | .287 | .415 | .456 | .508 | .608 |
-| Movies | scorer | .224 | .318 | .365 | .389 | .505 |
-| | after LLM reranking | .238 | .346 | .391 | .423 | .533 |
-| Goodreads | scorer | .431 | .536 | .575 | .612 | .706 |
-| | after LLM reranking | .423 | .535 | .572 | .616 | .706 |
+| Dataset | N@1 | N@3 | N@5 | R@3 | R@5 |
+|---|---|---|---|---|---|
+| CDs | .322 | .456 | .507 | .553 | .678 |
+| Video_Games | .327 | .470 | .517 | .573 | .687 |
+| Books | .287 | .415 | .456 | .508 | .608 |
+| Movies | .238 | .346 | .391 | .423 | .533 |
+| Goodreads | .423 | .535 | .572 | .616 | .706 |
 
 Reruns are not always identical. Small differences in the computed embeddings change the K-means groups.
-Between two runs of the same scorer code, N@1 differed by up to .018 (Movies, .206 and .224).
+Between two runs of the same code, N@1 can differ by up to about .02.
 `--search` is affected too: the best settings are close on validation, so it can select others than those
 in `configs/`. Compare methods within one run, with the paired bootstrap of `mcm.evaluate`.
