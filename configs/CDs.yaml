@@ -1,0 +1,7 @@
+# Amazon CDs & Vinyl
+kind: music
+# The values selected on validation. `python -m mcm.scorer --search` runs the search again.
+collaborative:
+  selected:
+    local:  {K: 10, M: 50, alpha: 1, soft: true}
+    global: {K: 20, M: 50, alpha: 1, soft: true}

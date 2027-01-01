@@ -1,0 +1,6 @@
+# Amazon Movies & TV (2018, 5-core)
+kind: generic
+collaborative:
+  selected:
+    local:  {K: 20, M: 100, alpha: 50, soft: true}
+    global: {K: 20, M: 100, alpha: 10, soft: true}

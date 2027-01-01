@@ -1,0 +1,36 @@
+# Settings shared by every dataset. configs/<dataset>.yaml overrides them.
+seed: 42
+history_size: 20            # most recent train items used as the user's history
+window_size: 3              # items per preference window
+
+models:
+  preference: Qwen/Qwen2.5-7B-Instruct
+  embedding: Qwen/Qwen3-Embedding-0.6B
+  reranker: Qwen/Qwen2.5-7B-Instruct
+
+preference:
+  context_items: 9          # earlier items shown with the window in the local prompt
+  global_max_items: 50      # the global prompt shows at most this many train items
+  batch_size: 16
+  max_new_tokens: 120
+
+relational:
+  features: attributes      # attributes | embedding
+  gamma: 5                  # smoothing weight (5 / 20 / 100 give the same validation score)
+
+collaborative:
+  tau: 0.05                 # temperature of the soft group assignment
+  top_groups: 3             # groups kept by the soft assignment
+  # Searched on validation windows, separately for the local and the global preferences.
+  grid:
+    K: [5, 10, 20, 50]      # preference groups
+    M: [20, 50, 100]        # item content clusters
+    alpha: [1, 10, 50]      # smoothing toward the pooled distribution
+    soft: [false, true]     # nearest group only, or soft top groups
+
+rerank:
+  top_n: 10
+  batch_size: 8
+  max_seq_length: 8192
+  max_new_tokens: 1024
+  load_in_4bit: true

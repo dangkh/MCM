@@ -1,0 +1,6 @@
+# Amazon Video Games
+kind: video
+collaborative:
+  selected:
+    local:  {K: 20, M: 20,  alpha: 10, soft: true}
+    global: {K: 50, M: 100, alpha: 50, soft: true}

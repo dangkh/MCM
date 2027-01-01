@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.egg-info/
+unsloth_compiled_cache/
+/cache/
+/outputs/
+/data/*/raw/
+/data/*/items.json
+/data/*/items.json.gz
+.env

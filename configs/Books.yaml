@@ -1,0 +1,9 @@
+# Amazon Books. The metadata has no usable category or creator, so the relational memory uses
+# title-embedding similarities instead of attributes.
+kind: book
+relational:
+  features: embedding
+collaborative:
+  selected:
+    local:  {K: 50, M: 20, alpha: 10, soft: true}
+    global: {K: 20, M: 20, alpha: 10, soft: false}
