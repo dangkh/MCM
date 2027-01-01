@@ -81,16 +81,30 @@ on validation windows, never on test items.
 
 ## Results
 
-Full MCM (scorer and LLM reranking), 1000 users per dataset, 20 candidates, produced with this code, the released preferences and the settings in
-`configs/` on one RTX A5500.
+1000 users per dataset, 20 candidates. All methods rank the same candidates in the same order with
+Qwen2.5-7B-Instruct. MCM is the full method (scorer and LLM reranking), run with this code, the released
+preferences and the settings in `configs/` on one RTX A5500.
 
-| Dataset | N@1 | N@3 | N@5 | R@3 | R@5 |
-|---|---|---|---|---|---|
-| CDs | .322 | .456 | .507 | .553 | .678 |
-| Video_Games | .327 | .470 | .517 | .573 | .687 |
-| Books | .287 | .415 | .456 | .508 | .608 |
-| Movies | .238 | .346 | .391 | .423 | .533 |
-| Goodreads | .423 | .535 | .572 | .616 | .706 |
+| Dataset | Method | N@1 | N@3 | N@5 | R@3 | R@5 |
+|---|---|---|---|---|---|---|
+| CDs | LLMRank | .208 | .332 | .377 | .425 | .533 |
+| | i2Agent | .211 | .336 | .396 | .428 | .575 |
+| | **MCM** | **.322** | **.456** | **.507** | **.553** | **.678** |
+| Video_Games | LLMRank | .170 | .262 | .308 | .331 | .442 |
+| | i2Agent | .141 | .279 | .329 | .381 | .504 |
+| | **MCM** | **.327** | **.470** | **.517** | **.573** | **.687** |
+| Books | LLMRank | .169 | .234 | .274 | .282 | .382 |
+| | i2Agent | .125 | .260 | .305 | .357 | .465 |
+| | **MCM** | **.287** | **.415** | **.456** | **.508** | **.608** |
+| Movies | LLMRank | .158 | .254 | .300 | .326 | .437 |
+| | i2Agent | .106 | .245 | .300 | .345 | .480 |
+| | **MCM** | **.238** | **.346** | **.391** | **.423** | **.533** |
+| Goodreads | LLMRank | .221 | .332 | .375 | .410 | .515 |
+| | i2Agent | .144 | .296 | .349 | .406 | .534 |
+| | **MCM** | **.423** | **.535** | **.572** | **.616** | **.706** |
+
+MCM is better than both baselines on every metric and dataset (paired bootstrap over users, p < .05). The
+baselines are our own runs of these methods; their code is not part of this repository.
 
 Reruns are not always identical. Small differences in the computed embeddings change the K-means groups.
 Between two runs of the same code, N@1 can differ by up to about .02.
